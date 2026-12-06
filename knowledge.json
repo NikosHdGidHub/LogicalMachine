@@ -1,0 +1,2358 @@
+{
+  "metadata": {
+    "schema_version": 1,
+    "version": 3,
+    "title": "Станция «Маяк»"
+  },
+  "settings": {
+    "scale": [
+      {
+        "min": 1,
+        "inclusive": true,
+        "label": "Аксиома или предельная оценка",
+        "color": "#174d45"
+      },
+      {
+        "min": 0.9,
+        "inclusive": false,
+        "label": "Высокодостоверная",
+        "color": "#257466"
+      },
+      {
+        "min": 0.8,
+        "inclusive": true,
+        "label": "Сильная",
+        "color": "#308879"
+      },
+      {
+        "min": 0.6,
+        "inclusive": true,
+        "label": "Обоснованная",
+        "color": "#49998a"
+      },
+      {
+        "min": 0.5,
+        "inclusive": false,
+        "label": "Слабая",
+        "color": "#638d87"
+      },
+      {
+        "min": 0.5,
+        "inclusive": true,
+        "label": "Нейтральная",
+        "color": "#77818e"
+      },
+      {
+        "min": 0.4,
+        "inclusive": true,
+        "label": "Скорее неверная",
+        "color": "#aa855e"
+      },
+      {
+        "min": 0.2,
+        "inclusive": true,
+        "label": "Маловероятная",
+        "color": "#b46d50"
+      },
+      {
+        "min": 0,
+        "inclusive": false,
+        "label": "Крайне маловероятная",
+        "color": "#ab524d"
+      },
+      {
+        "min": 0,
+        "inclusive": true,
+        "label": "Исключённая",
+        "color": "#7f3b4e"
+      }
+    ]
+  },
+  "models": [
+    "паспорт",
+    "инспекция"
+  ],
+  "event_spaces": [
+    "смена"
+  ],
+  "sources": [
+    {
+      "id": "A",
+      "path": "sources/A.txt",
+      "text": "Учебный вымышленный источник A.\nПаспорт считает резерв включённым.\nДоля смен с готовым передатчиком равна 0,9.\nГотовность передатчика и приёмника независимы в паспортной модели.\n"
+    },
+    {
+      "id": "B",
+      "path": "sources/B.txt",
+      "text": "Учебный вымышленный источник B.\nДоля смен с готовым приёмником равна 0,9.\nПри готовом передатчике вероятность квитанции равна 0,8.\n"
+    },
+    {
+      "id": "C",
+      "path": "sources/C.txt",
+      "text": "Учебный вымышленный источник C.\nИнспекция считает резерв выключенным.\nВ учебном режиме предусмотрены два взаимоисключающих сигнала: зелёный и красный.\n"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "A:1",
+      "source": "A",
+      "quote": "Паспорт считает резерв включённым."
+    },
+    {
+      "id": "A:2",
+      "source": "A",
+      "quote": "Доля смен с готовым передатчиком равна 0,9."
+    },
+    {
+      "id": "A:3",
+      "source": "A",
+      "quote": "Готовность передатчика и приёмника независимы в паспортной модели."
+    },
+    {
+      "id": "B:1",
+      "source": "B",
+      "quote": "Доля смен с готовым приёмником равна 0,9."
+    },
+    {
+      "id": "B:2",
+      "source": "B",
+      "quote": "При готовом передатчике вероятность квитанции равна 0,8."
+    },
+    {
+      "id": "C:1",
+      "source": "C",
+      "quote": "Инспекция считает резерв выключенным."
+    },
+    {
+      "id": "C:2",
+      "source": "C",
+      "quote": "В учебном режиме предусмотрены два взаимоисключающих сигнала: зелёный и красный."
+    }
+  ],
+  "nodes": [
+    {
+      "id": "A",
+      "name": "A",
+      "type": "source",
+      "generation": 0,
+      "parents": [],
+      "statement": "Учебный документ A",
+      "context": "Одна смена вымышленной станции",
+      "source_refs": [
+        "A"
+      ],
+      "evidence_ids": [
+        "A:1",
+        "A:2",
+        "A:3"
+      ],
+      "probability": 1,
+      "ai_probability": 1,
+      "probability_method": "axiom",
+      "space": "смена",
+      "model": "паспорт",
+      "derivation": "Учебная модель. Учебный документ A",
+      "arguments_for": [
+        "Основания: A:1, A:2, A:3"
+      ],
+      "arguments_against": [
+        "Применимость ограничена указанным режимом."
+      ],
+      "assumptions": [
+        "Выбрана одна смена в рамках модели паспорт"
+      ],
+      "status": "active",
+      "revision": 1,
+      "session_id": "S1",
+      "created_at": "2026-01-01T10:00:00Z"
+    },
+    {
+      "id": "A.1",
+      "name": "A.1",
+      "type": "axiom",
+      "generation": 1,
+      "parents": [
+        "A"
+      ],
+      "statement": "Паспорт считает резерв включённым.",
+      "context": "Одна смена вымышленной станции",
+      "source_refs": [
+        "A"
+      ],
+      "evidence_ids": [
+        "A:1"
+      ],
+      "probability": 1,
+      "ai_probability": 1,
+      "probability_method": "axiom",
+      "space": "смена",
+      "model": "паспорт",
+      "derivation": "Учебная модель. Паспорт считает резерв включённым.",
+      "arguments_for": [
+        "Основания: A:1"
+      ],
+      "arguments_against": [
+        "Применимость ограничена указанным режимом."
+      ],
+      "assumptions": [
+        "Выбрана одна смена в рамках модели паспорт"
+      ],
+      "status": "active",
+      "revision": 1,
+      "session_id": "S1",
+      "created_at": "2026-01-01T10:00:00Z"
+    },
+    {
+      "id": "A.2",
+      "name": "A.2",
+      "type": "axiom",
+      "generation": 1,
+      "parents": [
+        "A"
+      ],
+      "statement": "Доля смен с готовым передатчиком равна 0,9.",
+      "context": "Одна смена вымышленной станции",
+      "source_refs": [
+        "A"
+      ],
+      "evidence_ids": [
+        "A:2"
+      ],
+      "probability": 1,
+      "ai_probability": 1,
+      "probability_method": "axiom",
+      "space": "смена",
+      "model": "паспорт",
+      "derivation": "Учебная модель. Доля смен с готовым передатчиком равна 0,9.",
+      "arguments_for": [
+        "Основания: A:2"
+      ],
+      "arguments_against": [
+        "Применимость ограничена указанным режимом."
+      ],
+      "assumptions": [
+        "Выбрана одна смена в рамках модели паспорт"
+      ],
+      "status": "active",
+      "revision": 1,
+      "session_id": "S1",
+      "created_at": "2026-01-01T10:00:00Z"
+    },
+    {
+      "id": "A.3",
+      "name": "A.3",
+      "type": "axiom",
+      "generation": 1,
+      "parents": [
+        "A"
+      ],
+      "statement": "Готовность передатчика и приёмника независимы в паспортной модели.",
+      "context": "Одна смена вымышленной станции",
+      "source_refs": [
+        "A"
+      ],
+      "evidence_ids": [
+        "A:3"
+      ],
+      "probability": 1,
+      "ai_probability": 1,
+      "probability_method": "axiom",
+      "space": "смена",
+      "model": "паспорт",
+      "derivation": "Учебная модель. Готовность передатчика и приёмника независимы в паспортной модели.",
+      "arguments_for": [
+        "Основания: A:3"
+      ],
+      "arguments_against": [
+        "Применимость ограничена указанным режимом."
+      ],
+      "assumptions": [
+        "Выбрана одна смена в рамках модели паспорт"
+      ],
+      "status": "active",
+      "revision": 1,
+      "session_id": "S1",
+      "created_at": "2026-01-01T10:00:00Z"
+    },
+    {
+      "id": "B",
+      "name": "B",
+      "type": "source",
+      "generation": 0,
+      "parents": [],
+      "statement": "Учебный документ B",
+      "context": "Одна смена вымышленной станции",
+      "source_refs": [
+        "B"
+      ],
+      "evidence_ids": [
+        "B:1",
+        "B:2"
+      ],
+      "probability": 1,
+      "ai_probability": 1,
+      "probability_method": "axiom",
+      "space": "смена",
+      "model": "паспорт",
+      "derivation": "Учебная модель. Учебный документ B",
+      "arguments_for": [
+        "Основания: B:1, B:2"
+      ],
+      "arguments_against": [
+        "Применимость ограничена указанным режимом."
+      ],
+      "assumptions": [
+        "Выбрана одна смена в рамках модели паспорт"
+      ],
+      "status": "active",
+      "revision": 1,
+      "session_id": "S1",
+      "created_at": "2026-01-01T10:00:00Z"
+    },
+    {
+      "id": "B.1",
+      "name": "B.1",
+      "type": "axiom",
+      "generation": 1,
+      "parents": [
+        "B"
+      ],
+      "statement": "Доля смен с готовым приёмником равна 0,9.",
+      "context": "Одна смена вымышленной станции",
+      "source_refs": [
+        "B"
+      ],
+      "evidence_ids": [
+        "B:1"
+      ],
+      "probability": 1,
+      "ai_probability": 1,
+      "probability_method": "axiom",
+      "space": "смена",
+      "model": "паспорт",
+      "derivation": "Учебная модель. Доля смен с готовым приёмником равна 0,9.",
+      "arguments_for": [
+        "Основания: B:1"
+      ],
+      "arguments_against": [
+        "Применимость ограничена указанным режимом."
+      ],
+      "assumptions": [
+        "Выбрана одна смена в рамках модели паспорт"
+      ],
+      "status": "active",
+      "revision": 1,
+      "session_id": "S1",
+      "created_at": "2026-01-01T10:00:00Z"
+    },
+    {
+      "id": "B.2",
+      "name": "B.2",
+      "type": "axiom",
+      "generation": 1,
+      "parents": [
+        "B"
+      ],
+      "statement": "При готовом передатчике вероятность квитанции равна 0,8.",
+      "context": "Одна смена вымышленной станции",
+      "source_refs": [
+        "B"
+      ],
+      "evidence_ids": [
+        "B:2"
+      ],
+      "probability": 1,
+      "ai_probability": 1,
+      "probability_method": "axiom",
+      "space": "смена",
+      "model": "паспорт",
+      "derivation": "Учебная модель. При готовом передатчике вероятность квитанции равна 0,8.",
+      "arguments_for": [
+        "Основания: B:2"
+      ],
+      "arguments_against": [
+        "Применимость ограничена указанным режимом."
+      ],
+      "assumptions": [
+        "Выбрана одна смена в рамках модели паспорт"
+      ],
+      "status": "active",
+      "revision": 1,
+      "session_id": "S1",
+      "created_at": "2026-01-01T10:00:00Z"
+    },
+    {
+      "id": "C",
+      "name": "C",
+      "type": "source",
+      "generation": 0,
+      "parents": [],
+      "statement": "Учебный документ C",
+      "context": "Одна смена вымышленной станции",
+      "source_refs": [
+        "C"
+      ],
+      "evidence_ids": [
+        "C:1",
+        "C:2"
+      ],
+      "probability": 1,
+      "ai_probability": 1,
+      "probability_method": "axiom",
+      "space": "смена",
+      "model": "паспорт",
+      "derivation": "Учебная модель. Учебный документ C",
+      "arguments_for": [
+        "Основания: C:1, C:2"
+      ],
+      "arguments_against": [
+        "Применимость ограничена указанным режимом."
+      ],
+      "assumptions": [
+        "Выбрана одна смена в рамках модели паспорт"
+      ],
+      "status": "active",
+      "revision": 1,
+      "session_id": "S1",
+      "created_at": "2026-01-01T10:00:00Z"
+    },
+    {
+      "id": "C.1",
+      "name": "C.1",
+      "type": "axiom",
+      "generation": 1,
+      "parents": [
+        "C"
+      ],
+      "statement": "Инспекция считает резерв выключенным.",
+      "context": "Одна смена вымышленной станции",
+      "source_refs": [
+        "C"
+      ],
+      "evidence_ids": [
+        "C:1"
+      ],
+      "probability": 1,
+      "ai_probability": 1,
+      "probability_method": "axiom",
+      "space": "смена",
+      "model": "инспекция",
+      "derivation": "Учебная модель. Инспекция считает резерв выключенным.",
+      "arguments_for": [
+        "Основания: C:1"
+      ],
+      "arguments_against": [
+        "Применимость ограничена указанным режимом."
+      ],
+      "assumptions": [
+        "Выбрана одна смена в рамках модели инспекция"
+      ],
+      "status": "active",
+      "revision": 1,
+      "session_id": "S1",
+      "created_at": "2026-01-01T10:00:00Z"
+    },
+    {
+      "id": "C.2",
+      "name": "C.2",
+      "type": "axiom",
+      "generation": 1,
+      "parents": [
+        "C"
+      ],
+      "statement": "В учебном режиме предусмотрены два взаимоисключающих сигнала: зелёный и красный.",
+      "context": "Одна смена вымышленной станции",
+      "source_refs": [
+        "C"
+      ],
+      "evidence_ids": [
+        "C:2"
+      ],
+      "probability": 1,
+      "ai_probability": 1,
+      "probability_method": "axiom",
+      "space": "смена",
+      "model": "инспекция",
+      "derivation": "Учебная модель. В учебном режиме предусмотрены два взаимоисключающих сигнала: зелёный и красный.",
+      "arguments_for": [
+        "Основания: C:2"
+      ],
+      "arguments_against": [
+        "Применимость ограничена указанным режимом."
+      ],
+      "assumptions": [
+        "Выбрана одна смена в рамках модели инспекция"
+      ],
+      "status": "active",
+      "revision": 1,
+      "session_id": "S1",
+      "created_at": "2026-01-01T10:00:00Z"
+    },
+    {
+      "id": "TX",
+      "name": "TX",
+      "type": "hypothesis",
+      "generation": 2,
+      "parents": [
+        "A.2"
+      ],
+      "statement": "Передатчик готов",
+      "context": "Одна смена вымышленной станции",
+      "source_refs": [
+        "A"
+      ],
+      "evidence_ids": [
+        "A:2"
+      ],
+      "probability": 0.9,
+      "ai_probability": 0.9,
+      "probability_method": "source",
+      "space": "смена",
+      "model": "паспорт",
+      "derivation": "Учебная модель. Передатчик готов",
+      "arguments_for": [
+        "Основания: A:2"
+      ],
+      "arguments_against": [
+        "Применимость ограничена указанным режимом."
+      ],
+      "assumptions": [
+        "Выбрана одна смена в рамках модели паспорт"
+      ],
+      "status": "active",
+      "revision": 1,
+      "session_id": "S1",
+      "created_at": "2026-01-01T10:00:00Z"
+    },
+    {
+      "id": "RX",
+      "name": "RX",
+      "type": "hypothesis",
+      "generation": 2,
+      "parents": [
+        "B.1"
+      ],
+      "statement": "Приёмник готов",
+      "context": "Одна смена вымышленной станции",
+      "source_refs": [
+        "B"
+      ],
+      "evidence_ids": [
+        "B:1"
+      ],
+      "probability": 0.9,
+      "ai_probability": 0.9,
+      "probability_method": "source",
+      "space": "смена",
+      "model": "паспорт",
+      "derivation": "Учебная модель. Приёмник готов",
+      "arguments_for": [
+        "Основания: B:1"
+      ],
+      "arguments_against": [
+        "Применимость ограничена указанным режимом."
+      ],
+      "assumptions": [
+        "Выбрана одна смена в рамках модели паспорт"
+      ],
+      "status": "active",
+      "revision": 1,
+      "session_id": "S1",
+      "created_at": "2026-01-01T10:00:00Z"
+    },
+    {
+      "id": "ACK",
+      "name": "ACK",
+      "type": "hypothesis",
+      "generation": 2,
+      "parents": [
+        "B.2"
+      ],
+      "statement": "Квитанция при готовом передатчике",
+      "context": "Одна смена вымышленной станции",
+      "source_refs": [
+        "B"
+      ],
+      "evidence_ids": [
+        "B:2"
+      ],
+      "probability": 0.8,
+      "ai_probability": 0.8,
+      "probability_method": "source",
+      "space": "смена",
+      "model": "паспорт",
+      "derivation": "Учебная модель. Квитанция при готовом передатчике",
+      "arguments_for": [
+        "Основания: B:2"
+      ],
+      "arguments_against": [
+        "Применимость ограничена указанным режимом."
+      ],
+      "assumptions": [
+        "Выбрана одна смена в рамках модели паспорт"
+      ],
+      "status": "active",
+      "revision": 1,
+      "session_id": "S1",
+      "created_at": "2026-01-01T10:00:00Z"
+    },
+    {
+      "id": "BOTH",
+      "name": "BOTH",
+      "type": "synthesis",
+      "generation": 3,
+      "parents": [
+        "TX",
+        "RX"
+      ],
+      "statement": "Оба устройства готовы",
+      "context": "Одна смена вымышленной станции",
+      "source_refs": [
+        "A",
+        "B"
+      ],
+      "evidence_ids": [
+        "A:2",
+        "B:1"
+      ],
+      "probability": 0.81,
+      "ai_probability": 0.5,
+      "probability_method": "computed",
+      "space": "смена",
+      "model": "паспорт",
+      "derivation": "Учебная модель. Оба устройства готовы",
+      "arguments_for": [
+        "Основания: A:2, B:1"
+      ],
+      "arguments_against": [
+        "Применимость ограничена указанным режимом."
+      ],
+      "assumptions": [
+        "Выбрана одна смена в рамках модели паспорт"
+      ],
+      "status": "active",
+      "revision": 2,
+      "session_id": "S2",
+      "created_at": "2026-01-01T10:00:00Z"
+    },
+    {
+      "id": "ANY",
+      "name": "ANY",
+      "type": "synthesis",
+      "generation": 3,
+      "parents": [
+        "TX",
+        "RX"
+      ],
+      "statement": "Готово хотя бы одно устройство",
+      "context": "Одна смена вымышленной станции",
+      "source_refs": [
+        "A",
+        "B"
+      ],
+      "evidence_ids": [
+        "A:2",
+        "B:1"
+      ],
+      "probability": 0.99,
+      "ai_probability": 0.5,
+      "probability_method": "computed",
+      "space": "смена",
+      "model": "паспорт",
+      "derivation": "Учебная модель. Готово хотя бы одно устройство",
+      "arguments_for": [
+        "Основания: A:2, B:1"
+      ],
+      "arguments_against": [
+        "Применимость ограничена указанным режимом."
+      ],
+      "assumptions": [
+        "Выбрана одна смена в рамках модели паспорт"
+      ],
+      "status": "active",
+      "revision": 2,
+      "session_id": "S2",
+      "created_at": "2026-01-01T10:00:00Z"
+    },
+    {
+      "id": "FAIL",
+      "name": "FAIL",
+      "type": "deduction",
+      "generation": 2,
+      "parents": [
+        "C.1"
+      ],
+      "statement": "Отказ хотя бы одного устройства",
+      "context": "Одна смена вымышленной станции",
+      "source_refs": [
+        "C"
+      ],
+      "evidence_ids": [
+        "C:1"
+      ],
+      "probability": 0.19,
+      "ai_probability": 0.9,
+      "probability_method": "computed",
+      "space": "смена",
+      "model": "паспорт",
+      "derivation": "Учебная модель. Отказ хотя бы одного устройства",
+      "arguments_for": [
+        "Основания: C:1"
+      ],
+      "arguments_against": [
+        "Применимость ограничена указанным режимом."
+      ],
+      "assumptions": [
+        "Выбрана одна смена в рамках модели паспорт"
+      ],
+      "status": "active",
+      "revision": 2,
+      "session_id": "S2",
+      "created_at": "2026-01-01T10:00:00Z"
+    },
+    {
+      "id": "NONE",
+      "name": "NONE",
+      "type": "deduction",
+      "generation": 4,
+      "parents": [
+        "ANY"
+      ],
+      "statement": "Оба устройства недоступны",
+      "context": "Одна смена вымышленной станции",
+      "source_refs": [
+        "A",
+        "B"
+      ],
+      "evidence_ids": [
+        "A:2",
+        "B:1"
+      ],
+      "probability": 0.01,
+      "ai_probability": 0.5,
+      "probability_method": "computed",
+      "space": "смена",
+      "model": "паспорт",
+      "derivation": "Учебная модель. Оба устройства недоступны",
+      "arguments_for": [
+        "Основания: A:2, B:1"
+      ],
+      "arguments_against": [
+        "Применимость ограничена указанным режимом."
+      ],
+      "assumptions": [
+        "Выбрана одна смена в рамках модели паспорт"
+      ],
+      "status": "active",
+      "revision": 2,
+      "session_id": "S2",
+      "created_at": "2026-01-01T10:00:00Z"
+    },
+    {
+      "id": "ONE",
+      "name": "ONE",
+      "type": "synthesis",
+      "generation": 4,
+      "parents": [
+        "TX",
+        "RX",
+        "BOTH"
+      ],
+      "statement": "Готово ровно одно устройство",
+      "context": "Одна смена вымышленной станции",
+      "source_refs": [
+        "A",
+        "B"
+      ],
+      "evidence_ids": [
+        "A:2",
+        "B:1"
+      ],
+      "probability": 0.18,
+      "ai_probability": 0.5,
+      "probability_method": "computed",
+      "space": "смена",
+      "model": "паспорт",
+      "derivation": "Учебная модель. Готово ровно одно устройство",
+      "arguments_for": [
+        "Основания: A:2, B:1"
+      ],
+      "arguments_against": [
+        "Применимость ограничена указанным режимом."
+      ],
+      "assumptions": [
+        "Выбрана одна смена в рамках модели паспорт"
+      ],
+      "status": "active",
+      "revision": 2,
+      "session_id": "S2",
+      "created_at": "2026-01-01T10:00:00Z"
+    },
+    {
+      "id": "TX_ONLY",
+      "name": "TX_ONLY",
+      "type": "synthesis",
+      "generation": 4,
+      "parents": [
+        "TX",
+        "BOTH"
+      ],
+      "statement": "Готов только передатчик",
+      "context": "Одна смена вымышленной станции",
+      "source_refs": [
+        "A",
+        "B"
+      ],
+      "evidence_ids": [
+        "A:2",
+        "B:1"
+      ],
+      "probability": 0.09,
+      "ai_probability": 0.5,
+      "probability_method": "computed",
+      "space": "смена",
+      "model": "паспорт",
+      "derivation": "Учебная модель. Готов только передатчик",
+      "arguments_for": [
+        "Основания: A:2, B:1"
+      ],
+      "arguments_against": [
+        "Применимость ограничена указанным режимом."
+      ],
+      "assumptions": [
+        "Выбрана одна смена в рамках модели паспорт"
+      ],
+      "status": "active",
+      "revision": 2,
+      "session_id": "S2",
+      "created_at": "2026-01-01T10:00:00Z"
+    },
+    {
+      "id": "ACK_TX",
+      "name": "ACK_TX",
+      "type": "synthesis",
+      "generation": 3,
+      "parents": [
+        "TX",
+        "ACK"
+      ],
+      "statement": "Передатчик готов и квитанция получена",
+      "context": "Одна смена вымышленной станции",
+      "source_refs": [
+        "A",
+        "B"
+      ],
+      "evidence_ids": [
+        "A:2",
+        "B:2"
+      ],
+      "probability": 0.72,
+      "ai_probability": 0.5,
+      "probability_method": "computed",
+      "space": "смена",
+      "model": "паспорт",
+      "derivation": "Учебная модель. Передатчик готов и квитанция получена",
+      "arguments_for": [
+        "Основания: A:2, B:2"
+      ],
+      "arguments_against": [
+        "Применимость ограничена указанным режимом."
+      ],
+      "assumptions": [
+        "Выбрана одна смена в рамках модели паспорт"
+      ],
+      "status": "active",
+      "revision": 2,
+      "session_id": "S2",
+      "created_at": "2026-01-01T10:00:00Z"
+    },
+    {
+      "id": "VERIFY",
+      "name": "VERIFY",
+      "type": "synthesis",
+      "generation": 4,
+      "parents": [
+        "ACK_TX",
+        "TX"
+      ],
+      "statement": "Частота квитанций среди готовых передатчиков",
+      "context": "Одна смена вымышленной станции",
+      "source_refs": [
+        "A",
+        "B"
+      ],
+      "evidence_ids": [
+        "A:2",
+        "B:2"
+      ],
+      "probability": 0.8,
+      "ai_probability": 0.5,
+      "probability_method": "computed",
+      "space": "смена",
+      "model": "паспорт",
+      "derivation": "Учебная модель. Частота квитанций среди готовых передатчиков",
+      "arguments_for": [
+        "Основания: A:2, B:2"
+      ],
+      "arguments_against": [
+        "Применимость ограничена указанным режимом."
+      ],
+      "assumptions": [
+        "Выбрана одна смена в рамках модели паспорт"
+      ],
+      "status": "active",
+      "revision": 2,
+      "session_id": "S2",
+      "created_at": "2026-01-01T10:00:00Z"
+    },
+    {
+      "id": "BOUND",
+      "name": "BOUND",
+      "type": "synthesis",
+      "generation": 3,
+      "parents": [
+        "TX",
+        "RX"
+      ],
+      "statement": "Границы совместной готовности по одним маргинальным оценкам",
+      "context": "Одна смена вымышленной станции",
+      "source_refs": [
+        "A",
+        "B"
+      ],
+      "evidence_ids": [
+        "A:2",
+        "B:1"
+      ],
+      "probability": {
+        "low": 0.8,
+        "high": 0.9
+      },
+      "ai_probability": 0.5,
+      "probability_method": "computed",
+      "space": "смена",
+      "model": "паспорт",
+      "derivation": "Учебная модель. Границы совместной готовности по одним маргинальным оценкам",
+      "arguments_for": [
+        "Основания: A:2, B:1"
+      ],
+      "arguments_against": [
+        "Применимость ограничена указанным режимом."
+      ],
+      "assumptions": [
+        "Выбрана одна смена в рамках модели паспорт"
+      ],
+      "status": "active",
+      "revision": 2,
+      "session_id": "S2",
+      "created_at": "2026-01-01T10:00:00Z"
+    },
+    {
+      "id": "GREEN",
+      "name": "GREEN",
+      "type": "hypothesis",
+      "generation": 2,
+      "parents": [
+        "C.2"
+      ],
+      "statement": "Появится зелёный сигнал",
+      "context": "Одна смена вымышленной станции",
+      "source_refs": [
+        "C"
+      ],
+      "evidence_ids": [
+        "C:2"
+      ],
+      "probability": 0.55,
+      "ai_probability": 0.55,
+      "probability_method": "expert",
+      "space": "смена",
+      "model": "паспорт",
+      "derivation": "Учебная модель. Появится зелёный сигнал",
+      "arguments_for": [
+        "Основания: C:2"
+      ],
+      "arguments_against": [
+        "Применимость ограничена указанным режимом."
+      ],
+      "assumptions": [
+        "Выбрана одна смена в рамках модели паспорт"
+      ],
+      "status": "active",
+      "revision": 1,
+      "session_id": "S2",
+      "created_at": "2026-01-01T10:00:00Z"
+    },
+    {
+      "id": "RED",
+      "name": "RED",
+      "type": "deduction",
+      "generation": 3,
+      "parents": [
+        "GREEN"
+      ],
+      "statement": "Появится красный сигнал",
+      "context": "Одна смена вымышленной станции",
+      "source_refs": [
+        "C"
+      ],
+      "evidence_ids": [
+        "C:2"
+      ],
+      "probability": 0.45,
+      "ai_probability": 0.5,
+      "probability_method": "computed",
+      "space": "смена",
+      "model": "паспорт",
+      "derivation": "Учебная модель. Появится красный сигнал",
+      "arguments_for": [
+        "Основания: C:2"
+      ],
+      "arguments_against": [
+        "Применимость ограничена указанным режимом."
+      ],
+      "assumptions": [
+        "Выбрана одна смена в рамках модели паспорт"
+      ],
+      "status": "active",
+      "revision": 2,
+      "session_id": "S2",
+      "created_at": "2026-01-01T10:00:00Z"
+    },
+    {
+      "id": "SIGNAL",
+      "name": "SIGNAL",
+      "type": "synthesis",
+      "generation": 4,
+      "parents": [
+        "GREEN",
+        "RED"
+      ],
+      "statement": "Будет один из двух сигналов",
+      "context": "Одна смена вымышленной станции",
+      "source_refs": [
+        "C"
+      ],
+      "evidence_ids": [
+        "C:2"
+      ],
+      "probability": 1.0,
+      "ai_probability": 0.5,
+      "probability_method": "computed",
+      "space": "смена",
+      "model": "паспорт",
+      "derivation": "Учебная модель. Будет один из двух сигналов",
+      "arguments_for": [
+        "Основания: C:2"
+      ],
+      "arguments_against": [
+        "Применимость ограничена указанным режимом."
+      ],
+      "assumptions": [
+        "Выбрана одна смена в рамках модели паспорт"
+      ],
+      "status": "active",
+      "revision": 2,
+      "session_id": "S2",
+      "created_at": "2026-01-01T10:00:00Z"
+    },
+    {
+      "id": "BACKUP",
+      "name": "BACKUP",
+      "type": "hypothesis",
+      "generation": 2,
+      "parents": [
+        "A.1"
+      ],
+      "statement": "Резерв эффективен",
+      "context": "Одна смена вымышленной станции",
+      "source_refs": [
+        "A"
+      ],
+      "evidence_ids": [
+        "A:1"
+      ],
+      "probability": 0.5,
+      "ai_probability": 0.5,
+      "probability_method": "neutral",
+      "space": "смена",
+      "model": "паспорт",
+      "derivation": "Учебная модель. Резерв эффективен",
+      "arguments_for": [
+        "Основания: A:1"
+      ],
+      "arguments_against": [
+        "Применимость ограничена указанным режимом."
+      ],
+      "assumptions": [
+        "Выбрана одна смена в рамках модели паспорт"
+      ],
+      "status": "active",
+      "revision": 1,
+      "session_id": "S2",
+      "created_at": "2026-01-01T10:00:00Z"
+    },
+    {
+      "id": "INSPECT",
+      "name": "INSPECT",
+      "type": "hypothesis",
+      "generation": 2,
+      "parents": [
+        "C.1"
+      ],
+      "statement": "Резерв недоступен при инспекции",
+      "context": "Одна смена вымышленной станции",
+      "source_refs": [
+        "C"
+      ],
+      "evidence_ids": [
+        "C:1"
+      ],
+      "probability": 0.95,
+      "ai_probability": 0.95,
+      "probability_method": "expert",
+      "space": "смена",
+      "model": "инспекция",
+      "derivation": "Учебная модель. Резерв недоступен при инспекции",
+      "arguments_for": [
+        "Основания: C:1"
+      ],
+      "arguments_against": [
+        "Применимость ограничена указанным режимом."
+      ],
+      "assumptions": [
+        "Выбрана одна смена в рамках модели инспекция"
+      ],
+      "status": "active",
+      "revision": 1,
+      "session_id": "S2",
+      "created_at": "2026-01-01T10:00:00Z"
+    },
+    {
+      "id": "FEED",
+      "name": "FEED",
+      "type": "hypothesis",
+      "generation": 3,
+      "parents": [
+        "TX",
+        "BACKUP"
+      ],
+      "statement": "Готовность смешанного канала X",
+      "context": "Одна смена вымышленной станции",
+      "source_refs": [
+        "A"
+      ],
+      "evidence_ids": [
+        "A:1",
+        "A:2"
+      ],
+      "probability": 0.9,
+      "ai_probability": 0.5,
+      "probability_method": "computed",
+      "space": "смена",
+      "model": "паспорт",
+      "derivation": "Учебная модель. Готовность смешанного канала X",
+      "arguments_for": [
+        "Основания: A:1, A:2"
+      ],
+      "arguments_against": [
+        "Применимость ограничена указанным режимом."
+      ],
+      "assumptions": [
+        "Выбрана одна смена в рамках модели паспорт"
+      ],
+      "status": "active",
+      "revision": 2,
+      "session_id": "S2",
+      "created_at": "2026-01-01T10:00:00Z"
+    },
+    {
+      "id": "RETURN",
+      "name": "RETURN",
+      "type": "hypothesis",
+      "generation": 4,
+      "parents": [
+        "FEED",
+        "RX"
+      ],
+      "statement": "Готовность канала Y с обратной связью",
+      "context": "Одна смена вымышленной станции",
+      "source_refs": [
+        "A",
+        "B"
+      ],
+      "evidence_ids": [
+        "A:1",
+        "A:2",
+        "B:1"
+      ],
+      "probability": 0.9,
+      "ai_probability": 0.5,
+      "probability_method": "computed",
+      "space": "смена",
+      "model": "паспорт",
+      "derivation": "Учебная модель. Готовность канала Y с обратной связью",
+      "arguments_for": [
+        "Основания: A:1, A:2, B:1"
+      ],
+      "arguments_against": [
+        "Применимость ограничена указанным режимом."
+      ],
+      "assumptions": [
+        "Выбрана одна смена в рамках модели паспорт"
+      ],
+      "status": "active",
+      "revision": 2,
+      "session_id": "S2",
+      "created_at": "2026-01-01T10:00:00Z"
+    },
+    {
+      "id": "U",
+      "name": "U",
+      "type": "hypothesis",
+      "generation": 3,
+      "parents": [
+        "BACKUP"
+      ],
+      "statement": "Резерв повторяет состояние дублёра",
+      "context": "Одна смена вымышленной станции",
+      "source_refs": [
+        "A"
+      ],
+      "evidence_ids": [
+        "A:1"
+      ],
+      "probability": null,
+      "ai_probability": 0.5,
+      "probability_method": "unknown",
+      "space": "смена",
+      "model": "паспорт",
+      "derivation": "Учебная модель. Резерв повторяет состояние дублёра",
+      "arguments_for": [
+        "Основания: A:1"
+      ],
+      "arguments_against": [
+        "Применимость ограничена указанным режимом."
+      ],
+      "assumptions": [
+        "Выбрана одна смена в рамках модели паспорт"
+      ],
+      "status": "active",
+      "revision": 2,
+      "session_id": "S2",
+      "created_at": "2026-01-01T10:00:00Z"
+    },
+    {
+      "id": "V",
+      "name": "V",
+      "type": "hypothesis",
+      "generation": 4,
+      "parents": [
+        "U"
+      ],
+      "statement": "Дублёр повторяет состояние резерва",
+      "context": "Одна смена вымышленной станции",
+      "source_refs": [
+        "A"
+      ],
+      "evidence_ids": [
+        "A:1"
+      ],
+      "probability": null,
+      "ai_probability": 0.5,
+      "probability_method": "unknown",
+      "space": "смена",
+      "model": "паспорт",
+      "derivation": "Учебная модель. Дублёр повторяет состояние резерва",
+      "arguments_for": [
+        "Основания: A:1"
+      ],
+      "arguments_against": [
+        "Применимость ограничена указанным режимом."
+      ],
+      "assumptions": [
+        "Выбрана одна смена в рамках модели паспорт"
+      ],
+      "status": "active",
+      "revision": 2,
+      "session_id": "S2",
+      "created_at": "2026-01-01T10:00:00Z"
+    },
+    {
+      "id": "QUESTION",
+      "name": "QUESTION",
+      "type": "research_question",
+      "generation": 2,
+      "parents": [
+        "C.1",
+        "A.1"
+      ],
+      "statement": "В какой момент переключается резерв?",
+      "context": "Одна смена вымышленной станции",
+      "source_refs": [
+        "A",
+        "C"
+      ],
+      "evidence_ids": [
+        "A:1",
+        "C:1"
+      ],
+      "probability": null,
+      "ai_probability": null,
+      "probability_method": "unknown",
+      "space": "смена",
+      "model": "паспорт",
+      "derivation": "Учебная модель. В какой момент переключается резерв?",
+      "arguments_for": [
+        "Основания: A:1, C:1"
+      ],
+      "arguments_against": [
+        "Применимость ограничена указанным режимом."
+      ],
+      "assumptions": [
+        "Выбрана одна смена в рамках модели паспорт"
+      ],
+      "status": "active",
+      "revision": 1,
+      "session_id": "S2",
+      "created_at": "2026-01-01T10:00:00Z"
+    }
+  ],
+  "relations": [
+    {
+      "id": "r-BOTH",
+      "inputs": [
+        "TX",
+        "RX"
+      ],
+      "target": "BOTH",
+      "op": "and_ind",
+      "kind": "independent",
+      "assumption": "Независимость установлена паспортом A:3",
+      "evidence_ids": [
+        "A:3"
+      ],
+      "model": "паспорт",
+      "space": "смена",
+      "version": 1
+    },
+    {
+      "id": "r-ANY",
+      "inputs": [
+        "TX",
+        "RX"
+      ],
+      "target": "ANY",
+      "op": "or_ind",
+      "kind": "independent",
+      "assumption": "Независимость установлена паспортом A:3",
+      "evidence_ids": [
+        "A:3"
+      ],
+      "model": "паспорт",
+      "space": "смена",
+      "version": 1
+    },
+    {
+      "id": "r-FAIL",
+      "inputs": [
+        "BOTH"
+      ],
+      "target": "FAIL",
+      "op": "not",
+      "kind": "depends_on",
+      "assumption": "Отказ хотя бы одного устройства",
+      "evidence_ids": [
+        "C:1"
+      ],
+      "model": "паспорт",
+      "space": "смена",
+      "version": 1
+    },
+    {
+      "id": "r-NONE",
+      "inputs": [
+        "ANY"
+      ],
+      "target": "NONE",
+      "op": "not",
+      "kind": "depends_on",
+      "assumption": "Оба устройства недоступны",
+      "evidence_ids": [
+        "A:2",
+        "B:1"
+      ],
+      "model": "паспорт",
+      "space": "смена",
+      "version": 1
+    },
+    {
+      "id": "r-ONE",
+      "inputs": [
+        "TX",
+        "RX",
+        "BOTH"
+      ],
+      "target": "ONE",
+      "op": "xor",
+      "kind": "depends_on",
+      "assumption": "Готово ровно одно устройство",
+      "evidence_ids": [
+        "A:2",
+        "B:1"
+      ],
+      "model": "паспорт",
+      "space": "смена",
+      "version": 1
+    },
+    {
+      "id": "r-TX_ONLY",
+      "inputs": [
+        "TX",
+        "BOTH"
+      ],
+      "target": "TX_ONLY",
+      "op": "difference",
+      "kind": "depends_on",
+      "assumption": "Готов только передатчик",
+      "evidence_ids": [
+        "A:2",
+        "B:1"
+      ],
+      "model": "паспорт",
+      "space": "смена",
+      "version": 1
+    },
+    {
+      "id": "r-ACK_TX",
+      "inputs": [
+        "TX",
+        "ACK"
+      ],
+      "target": "ACK_TX",
+      "op": "and_cond",
+      "kind": "depends_on",
+      "assumption": "Передатчик готов и квитанция получена",
+      "evidence_ids": [
+        "A:2",
+        "B:2"
+      ],
+      "model": "паспорт",
+      "space": "смена",
+      "version": 1
+    },
+    {
+      "id": "r-VERIFY",
+      "inputs": [
+        "ACK_TX",
+        "TX"
+      ],
+      "target": "VERIFY",
+      "op": "conditional",
+      "kind": "depends_on",
+      "assumption": "Частота квитанций среди готовых передатчиков",
+      "evidence_ids": [
+        "A:2",
+        "B:2"
+      ],
+      "model": "паспорт",
+      "space": "смена",
+      "version": 1
+    },
+    {
+      "id": "r-BOUND",
+      "inputs": [
+        "TX",
+        "RX"
+      ],
+      "target": "BOUND",
+      "op": "and_bounds",
+      "kind": "depends_on",
+      "assumption": "Границы совместной готовности по одним маргинальным оценкам",
+      "evidence_ids": [
+        "A:2",
+        "B:1"
+      ],
+      "model": "паспорт",
+      "space": "смена",
+      "version": 1
+    },
+    {
+      "id": "r-RED",
+      "inputs": [
+        "GREEN"
+      ],
+      "target": "RED",
+      "op": "not",
+      "kind": "depends_on",
+      "assumption": "Появится красный сигнал",
+      "evidence_ids": [
+        "C:2"
+      ],
+      "model": "паспорт",
+      "space": "смена",
+      "version": 1
+    },
+    {
+      "id": "r-SIGNAL",
+      "inputs": [
+        "GREEN",
+        "RED"
+      ],
+      "target": "SIGNAL",
+      "op": "or_disjoint",
+      "kind": "depends_on",
+      "assumption": "Будет один из двух сигналов",
+      "evidence_ids": [
+        "C:2"
+      ],
+      "model": "паспорт",
+      "space": "смена",
+      "version": 1
+    },
+    {
+      "id": "partition",
+      "inputs": [
+        "GREEN",
+        "RED"
+      ],
+      "target": "SIGNAL",
+      "op": "partition",
+      "kind": "depends_on",
+      "assumption": "Будет один из двух сигналов",
+      "evidence_ids": [
+        "C:2"
+      ],
+      "model": "паспорт",
+      "space": "смена",
+      "version": 1
+    },
+    {
+      "id": "mix-x",
+      "inputs": [
+        "RETURN",
+        "TX"
+      ],
+      "target": "FEED",
+      "op": "mix",
+      "kind": "depends_on",
+      "assumption": "Готовность смешанного канала X",
+      "evidence_ids": [
+        "A:1",
+        "A:2"
+      ],
+      "model": "паспорт",
+      "space": "смена",
+      "version": 1,
+      "weight": 0.25
+    },
+    {
+      "id": "mix-y",
+      "inputs": [
+        "FEED",
+        "RX"
+      ],
+      "target": "RETURN",
+      "op": "mix",
+      "kind": "depends_on",
+      "assumption": "Готовность канала Y с обратной связью",
+      "evidence_ids": [
+        "A:1",
+        "A:2",
+        "B:1"
+      ],
+      "model": "паспорт",
+      "space": "смена",
+      "version": 1,
+      "weight": 0.5
+    },
+    {
+      "id": "u",
+      "inputs": [
+        "V"
+      ],
+      "target": "U",
+      "op": "copy",
+      "kind": "depends_on",
+      "assumption": "Резерв повторяет состояние дублёра",
+      "evidence_ids": [
+        "A:1"
+      ],
+      "model": "паспорт",
+      "space": "смена",
+      "version": 1
+    },
+    {
+      "id": "v",
+      "inputs": [
+        "U"
+      ],
+      "target": "V",
+      "op": "copy",
+      "kind": "depends_on",
+      "assumption": "Дублёр повторяет состояние резерва",
+      "evidence_ids": [
+        "A:1"
+      ],
+      "model": "паспорт",
+      "space": "смена",
+      "version": 1
+    },
+    {
+      "id": "inspection-note",
+      "inputs": [
+        "INSPECT"
+      ],
+      "target": "BACKUP",
+      "op": "note",
+      "kind": "contradicts",
+      "assumption": "Резерв эффективен",
+      "evidence_ids": [
+        "A:1"
+      ],
+      "model": "паспорт",
+      "space": "смена",
+      "version": 1
+    }
+  ],
+  "contradictions": [
+    {
+      "id": "conflict",
+      "nodes": [
+        "A.1",
+        "C.1"
+      ],
+      "description": "Разные описания состояния резерва. Момент переключения неизвестен."
+    }
+  ],
+  "sessions": [
+    {
+      "id": "S1",
+      "task": "Зафиксировать учебные источники",
+      "started": "2026-01-01T10:00:00Z",
+      "ended": "2026-01-01T10:00:00Z",
+      "result": "Выделены цитаты и события одной смены",
+      "questions": [
+        "Как уточнить режим резервирования?"
+      ]
+    },
+    {
+      "id": "S2",
+      "task": "Построить модель доступности",
+      "started": "2026-01-01T10:00:00Z",
+      "ended": "2026-01-01T10:00:00Z",
+      "result": "Сопоставлены паспортный и инспекционный режимы",
+      "questions": [
+        "Как уточнить режим резервирования?"
+      ]
+    }
+  ],
+  "history": [
+    {
+      "version": 1,
+      "actor": "user",
+      "session": "S1",
+      "time": "2026-12-06T20:32:52.491629+00:00",
+      "base": "f090d4d898a4b319e1ecb8ccb6d59ba671d58f09396f1067731b09d8a869c1e4",
+      "undo": {
+        "sources": {
+          "length": 0,
+          "rows": {}
+        },
+        "evidence": {
+          "length": 0,
+          "rows": {}
+        },
+        "nodes": {
+          "length": 0,
+          "rows": {}
+        },
+        "sessions": {
+          "length": 0,
+          "rows": {}
+        }
+      },
+      "metadata": {
+        "schema_version": 1,
+        "version": 0,
+        "title": "Станция «Маяк»"
+      },
+      "state": "d5094fb29f96bf529cb0bed38e89fc768a6a0ea86f08352f86aad7d4cdcae8e3"
+    },
+    {
+      "version": 2,
+      "actor": "ai",
+      "session": "S2",
+      "time": "2026-12-06T20:32:52.497312+00:00",
+      "base": "d71a6c00c3c59bb0d0b5229dd3a7dece24731541d436bc3cb1f23ced274191b1",
+      "undo": {
+        "nodes": {
+          "length": 13,
+          "rows": {}
+        },
+        "relations": {
+          "length": 0,
+          "rows": {}
+        },
+        "contradictions": {
+          "length": 0,
+          "rows": {}
+        },
+        "sessions": {
+          "length": 1,
+          "rows": {}
+        }
+      },
+      "metadata": {
+        "schema_version": 1,
+        "version": 1,
+        "title": "Станция «Маяк»"
+      },
+      "state": "fc387acd0f226a19aad4552ede3ab010fa9d595cad52fde8d3c278fa769ab1f5"
+    },
+    {
+      "version": 3,
+      "actor": "engine",
+      "session": "S2",
+      "time": "2026-12-06T20:32:52.511129+00:00",
+      "base": "04e6ead7795cfb1b496e40c1b083835cc8c70eb33cf220eeebd0268f52c451af",
+      "undo": {
+        "nodes": {
+          "length": 32,
+          "rows": {
+            "13": {
+              "id": "BOTH",
+              "name": "BOTH",
+              "type": "synthesis",
+              "generation": 3,
+              "parents": [
+                "TX",
+                "RX"
+              ],
+              "statement": "Оба устройства готовы",
+              "context": "Одна смена вымышленной станции",
+              "source_refs": [
+                "A",
+                "B"
+              ],
+              "evidence_ids": [
+                "A:2",
+                "B:1"
+              ],
+              "probability": 0.5,
+              "ai_probability": 0.5,
+              "probability_method": "expert",
+              "space": "смена",
+              "model": "паспорт",
+              "derivation": "Учебная модель. Оба устройства готовы",
+              "arguments_for": [
+                "Основания: A:2, B:1"
+              ],
+              "arguments_against": [
+                "Применимость ограничена указанным режимом."
+              ],
+              "assumptions": [
+                "Выбрана одна смена в рамках модели паспорт"
+              ],
+              "status": "active",
+              "revision": 1,
+              "session_id": "S2",
+              "created_at": "2026-01-01T10:00:00Z"
+            },
+            "14": {
+              "id": "ANY",
+              "name": "ANY",
+              "type": "synthesis",
+              "generation": 3,
+              "parents": [
+                "TX",
+                "RX"
+              ],
+              "statement": "Готово хотя бы одно устройство",
+              "context": "Одна смена вымышленной станции",
+              "source_refs": [
+                "A",
+                "B"
+              ],
+              "evidence_ids": [
+                "A:2",
+                "B:1"
+              ],
+              "probability": 0.5,
+              "ai_probability": 0.5,
+              "probability_method": "expert",
+              "space": "смена",
+              "model": "паспорт",
+              "derivation": "Учебная модель. Готово хотя бы одно устройство",
+              "arguments_for": [
+                "Основания: A:2, B:1"
+              ],
+              "arguments_against": [
+                "Применимость ограничена указанным режимом."
+              ],
+              "assumptions": [
+                "Выбрана одна смена в рамках модели паспорт"
+              ],
+              "status": "active",
+              "revision": 1,
+              "session_id": "S2",
+              "created_at": "2026-01-01T10:00:00Z"
+            },
+            "15": {
+              "id": "FAIL",
+              "name": "FAIL",
+              "type": "deduction",
+              "generation": 2,
+              "parents": [
+                "C.1"
+              ],
+              "statement": "Отказ хотя бы одного устройства",
+              "context": "Одна смена вымышленной станции",
+              "source_refs": [
+                "C"
+              ],
+              "evidence_ids": [
+                "C:1"
+              ],
+              "probability": 0.9,
+              "ai_probability": 0.9,
+              "probability_method": "expert",
+              "space": "смена",
+              "model": "паспорт",
+              "derivation": "Учебная модель. Отказ хотя бы одного устройства",
+              "arguments_for": [
+                "Основания: C:1"
+              ],
+              "arguments_against": [
+                "Применимость ограничена указанным режимом."
+              ],
+              "assumptions": [
+                "Выбрана одна смена в рамках модели паспорт"
+              ],
+              "status": "active",
+              "revision": 1,
+              "session_id": "S2",
+              "created_at": "2026-01-01T10:00:00Z"
+            },
+            "16": {
+              "id": "NONE",
+              "name": "NONE",
+              "type": "deduction",
+              "generation": 4,
+              "parents": [
+                "ANY"
+              ],
+              "statement": "Оба устройства недоступны",
+              "context": "Одна смена вымышленной станции",
+              "source_refs": [
+                "A",
+                "B"
+              ],
+              "evidence_ids": [
+                "A:2",
+                "B:1"
+              ],
+              "probability": 0.5,
+              "ai_probability": 0.5,
+              "probability_method": "expert",
+              "space": "смена",
+              "model": "паспорт",
+              "derivation": "Учебная модель. Оба устройства недоступны",
+              "arguments_for": [
+                "Основания: A:2, B:1"
+              ],
+              "arguments_against": [
+                "Применимость ограничена указанным режимом."
+              ],
+              "assumptions": [
+                "Выбрана одна смена в рамках модели паспорт"
+              ],
+              "status": "active",
+              "revision": 1,
+              "session_id": "S2",
+              "created_at": "2026-01-01T10:00:00Z"
+            },
+            "17": {
+              "id": "ONE",
+              "name": "ONE",
+              "type": "synthesis",
+              "generation": 4,
+              "parents": [
+                "TX",
+                "RX",
+                "BOTH"
+              ],
+              "statement": "Готово ровно одно устройство",
+              "context": "Одна смена вымышленной станции",
+              "source_refs": [
+                "A",
+                "B"
+              ],
+              "evidence_ids": [
+                "A:2",
+                "B:1"
+              ],
+              "probability": 0.5,
+              "ai_probability": 0.5,
+              "probability_method": "expert",
+              "space": "смена",
+              "model": "паспорт",
+              "derivation": "Учебная модель. Готово ровно одно устройство",
+              "arguments_for": [
+                "Основания: A:2, B:1"
+              ],
+              "arguments_against": [
+                "Применимость ограничена указанным режимом."
+              ],
+              "assumptions": [
+                "Выбрана одна смена в рамках модели паспорт"
+              ],
+              "status": "active",
+              "revision": 1,
+              "session_id": "S2",
+              "created_at": "2026-01-01T10:00:00Z"
+            },
+            "18": {
+              "id": "TX_ONLY",
+              "name": "TX_ONLY",
+              "type": "synthesis",
+              "generation": 4,
+              "parents": [
+                "TX",
+                "BOTH"
+              ],
+              "statement": "Готов только передатчик",
+              "context": "Одна смена вымышленной станции",
+              "source_refs": [
+                "A",
+                "B"
+              ],
+              "evidence_ids": [
+                "A:2",
+                "B:1"
+              ],
+              "probability": 0.5,
+              "ai_probability": 0.5,
+              "probability_method": "expert",
+              "space": "смена",
+              "model": "паспорт",
+              "derivation": "Учебная модель. Готов только передатчик",
+              "arguments_for": [
+                "Основания: A:2, B:1"
+              ],
+              "arguments_against": [
+                "Применимость ограничена указанным режимом."
+              ],
+              "assumptions": [
+                "Выбрана одна смена в рамках модели паспорт"
+              ],
+              "status": "active",
+              "revision": 1,
+              "session_id": "S2",
+              "created_at": "2026-01-01T10:00:00Z"
+            },
+            "19": {
+              "id": "ACK_TX",
+              "name": "ACK_TX",
+              "type": "synthesis",
+              "generation": 3,
+              "parents": [
+                "TX",
+                "ACK"
+              ],
+              "statement": "Передатчик готов и квитанция получена",
+              "context": "Одна смена вымышленной станции",
+              "source_refs": [
+                "A",
+                "B"
+              ],
+              "evidence_ids": [
+                "A:2",
+                "B:2"
+              ],
+              "probability": 0.5,
+              "ai_probability": 0.5,
+              "probability_method": "expert",
+              "space": "смена",
+              "model": "паспорт",
+              "derivation": "Учебная модель. Передатчик готов и квитанция получена",
+              "arguments_for": [
+                "Основания: A:2, B:2"
+              ],
+              "arguments_against": [
+                "Применимость ограничена указанным режимом."
+              ],
+              "assumptions": [
+                "Выбрана одна смена в рамках модели паспорт"
+              ],
+              "status": "active",
+              "revision": 1,
+              "session_id": "S2",
+              "created_at": "2026-01-01T10:00:00Z"
+            },
+            "20": {
+              "id": "VERIFY",
+              "name": "VERIFY",
+              "type": "synthesis",
+              "generation": 4,
+              "parents": [
+                "ACK_TX",
+                "TX"
+              ],
+              "statement": "Частота квитанций среди готовых передатчиков",
+              "context": "Одна смена вымышленной станции",
+              "source_refs": [
+                "A",
+                "B"
+              ],
+              "evidence_ids": [
+                "A:2",
+                "B:2"
+              ],
+              "probability": 0.5,
+              "ai_probability": 0.5,
+              "probability_method": "expert",
+              "space": "смена",
+              "model": "паспорт",
+              "derivation": "Учебная модель. Частота квитанций среди готовых передатчиков",
+              "arguments_for": [
+                "Основания: A:2, B:2"
+              ],
+              "arguments_against": [
+                "Применимость ограничена указанным режимом."
+              ],
+              "assumptions": [
+                "Выбрана одна смена в рамках модели паспорт"
+              ],
+              "status": "active",
+              "revision": 1,
+              "session_id": "S2",
+              "created_at": "2026-01-01T10:00:00Z"
+            },
+            "21": {
+              "id": "BOUND",
+              "name": "BOUND",
+              "type": "synthesis",
+              "generation": 3,
+              "parents": [
+                "TX",
+                "RX"
+              ],
+              "statement": "Границы совместной готовности по одним маргинальным оценкам",
+              "context": "Одна смена вымышленной станции",
+              "source_refs": [
+                "A",
+                "B"
+              ],
+              "evidence_ids": [
+                "A:2",
+                "B:1"
+              ],
+              "probability": 0.5,
+              "ai_probability": 0.5,
+              "probability_method": "expert",
+              "space": "смена",
+              "model": "паспорт",
+              "derivation": "Учебная модель. Границы совместной готовности по одним маргинальным оценкам",
+              "arguments_for": [
+                "Основания: A:2, B:1"
+              ],
+              "arguments_against": [
+                "Применимость ограничена указанным режимом."
+              ],
+              "assumptions": [
+                "Выбрана одна смена в рамках модели паспорт"
+              ],
+              "status": "active",
+              "revision": 1,
+              "session_id": "S2",
+              "created_at": "2026-01-01T10:00:00Z"
+            },
+            "23": {
+              "id": "RED",
+              "name": "RED",
+              "type": "deduction",
+              "generation": 3,
+              "parents": [
+                "GREEN"
+              ],
+              "statement": "Появится красный сигнал",
+              "context": "Одна смена вымышленной станции",
+              "source_refs": [
+                "C"
+              ],
+              "evidence_ids": [
+                "C:2"
+              ],
+              "probability": 0.5,
+              "ai_probability": 0.5,
+              "probability_method": "expert",
+              "space": "смена",
+              "model": "паспорт",
+              "derivation": "Учебная модель. Появится красный сигнал",
+              "arguments_for": [
+                "Основания: C:2"
+              ],
+              "arguments_against": [
+                "Применимость ограничена указанным режимом."
+              ],
+              "assumptions": [
+                "Выбрана одна смена в рамках модели паспорт"
+              ],
+              "status": "active",
+              "revision": 1,
+              "session_id": "S2",
+              "created_at": "2026-01-01T10:00:00Z"
+            },
+            "24": {
+              "id": "SIGNAL",
+              "name": "SIGNAL",
+              "type": "synthesis",
+              "generation": 4,
+              "parents": [
+                "GREEN",
+                "RED"
+              ],
+              "statement": "Будет один из двух сигналов",
+              "context": "Одна смена вымышленной станции",
+              "source_refs": [
+                "C"
+              ],
+              "evidence_ids": [
+                "C:2"
+              ],
+              "probability": 0.5,
+              "ai_probability": 0.5,
+              "probability_method": "expert",
+              "space": "смена",
+              "model": "паспорт",
+              "derivation": "Учебная модель. Будет один из двух сигналов",
+              "arguments_for": [
+                "Основания: C:2"
+              ],
+              "arguments_against": [
+                "Применимость ограничена указанным режимом."
+              ],
+              "assumptions": [
+                "Выбрана одна смена в рамках модели паспорт"
+              ],
+              "status": "active",
+              "revision": 1,
+              "session_id": "S2",
+              "created_at": "2026-01-01T10:00:00Z"
+            },
+            "27": {
+              "id": "FEED",
+              "name": "FEED",
+              "type": "hypothesis",
+              "generation": 3,
+              "parents": [
+                "TX",
+                "BACKUP"
+              ],
+              "statement": "Готовность смешанного канала X",
+              "context": "Одна смена вымышленной станции",
+              "source_refs": [
+                "A"
+              ],
+              "evidence_ids": [
+                "A:1",
+                "A:2"
+              ],
+              "probability": 0.5,
+              "ai_probability": 0.5,
+              "probability_method": "expert",
+              "space": "смена",
+              "model": "паспорт",
+              "derivation": "Учебная модель. Готовность смешанного канала X",
+              "arguments_for": [
+                "Основания: A:1, A:2"
+              ],
+              "arguments_against": [
+                "Применимость ограничена указанным режимом."
+              ],
+              "assumptions": [
+                "Выбрана одна смена в рамках модели паспорт"
+              ],
+              "status": "active",
+              "revision": 1,
+              "session_id": "S2",
+              "created_at": "2026-01-01T10:00:00Z"
+            },
+            "28": {
+              "id": "RETURN",
+              "name": "RETURN",
+              "type": "hypothesis",
+              "generation": 4,
+              "parents": [
+                "FEED",
+                "RX"
+              ],
+              "statement": "Готовность канала Y с обратной связью",
+              "context": "Одна смена вымышленной станции",
+              "source_refs": [
+                "A",
+                "B"
+              ],
+              "evidence_ids": [
+                "A:1",
+                "A:2",
+                "B:1"
+              ],
+              "probability": 0.5,
+              "ai_probability": 0.5,
+              "probability_method": "expert",
+              "space": "смена",
+              "model": "паспорт",
+              "derivation": "Учебная модель. Готовность канала Y с обратной связью",
+              "arguments_for": [
+                "Основания: A:1, A:2, B:1"
+              ],
+              "arguments_against": [
+                "Применимость ограничена указанным режимом."
+              ],
+              "assumptions": [
+                "Выбрана одна смена в рамках модели паспорт"
+              ],
+              "status": "active",
+              "revision": 1,
+              "session_id": "S2",
+              "created_at": "2026-01-01T10:00:00Z"
+            },
+            "29": {
+              "id": "U",
+              "name": "U",
+              "type": "hypothesis",
+              "generation": 3,
+              "parents": [
+                "BACKUP"
+              ],
+              "statement": "Резерв повторяет состояние дублёра",
+              "context": "Одна смена вымышленной станции",
+              "source_refs": [
+                "A"
+              ],
+              "evidence_ids": [
+                "A:1"
+              ],
+              "probability": 0.5,
+              "ai_probability": 0.5,
+              "probability_method": "expert",
+              "space": "смена",
+              "model": "паспорт",
+              "derivation": "Учебная модель. Резерв повторяет состояние дублёра",
+              "arguments_for": [
+                "Основания: A:1"
+              ],
+              "arguments_against": [
+                "Применимость ограничена указанным режимом."
+              ],
+              "assumptions": [
+                "Выбрана одна смена в рамках модели паспорт"
+              ],
+              "status": "active",
+              "revision": 1,
+              "session_id": "S2",
+              "created_at": "2026-01-01T10:00:00Z"
+            },
+            "30": {
+              "id": "V",
+              "name": "V",
+              "type": "hypothesis",
+              "generation": 4,
+              "parents": [
+                "U"
+              ],
+              "statement": "Дублёр повторяет состояние резерва",
+              "context": "Одна смена вымышленной станции",
+              "source_refs": [
+                "A"
+              ],
+              "evidence_ids": [
+                "A:1"
+              ],
+              "probability": 0.5,
+              "ai_probability": 0.5,
+              "probability_method": "expert",
+              "space": "смена",
+              "model": "паспорт",
+              "derivation": "Учебная модель. Дублёр повторяет состояние резерва",
+              "arguments_for": [
+                "Основания: A:1"
+              ],
+              "arguments_against": [
+                "Применимость ограничена указанным режимом."
+              ],
+              "assumptions": [
+                "Выбрана одна смена в рамках модели паспорт"
+              ],
+              "status": "active",
+              "revision": 1,
+              "session_id": "S2",
+              "created_at": "2026-01-01T10:00:00Z"
+            }
+          }
+        },
+        "recalculation_history": {
+          "length": 0,
+          "rows": {}
+        }
+      },
+      "metadata": {
+        "schema_version": 1,
+        "version": 2,
+        "title": "Станция «Маяк»"
+      },
+      "state": "14b0d62e79d4c37744c2997271d69697d62fb13b85440a344e69d4aa550ce108"
+    }
+  ],
+  "recalculation_history": [
+    {
+      "session_id": "S2",
+      "issues": [
+        {
+          "status": "review",
+          "nodes": [
+            "BACKUP"
+          ],
+          "message": "Резерв эффективен"
+        }
+      ],
+      "cycles": [
+        {
+          "status": "ambiguous",
+          "nodes": [
+            "U",
+            "V"
+          ],
+          "message": "Система уравнений допускает несколько решений"
+        },
+        {
+          "status": "solved",
+          "nodes": [
+            "FEED",
+            "RETURN"
+          ],
+          "message": "Единственное решение аффинной системы"
+        }
+      ],
+      "changed": [
+        "BOTH",
+        "ANY",
+        "FAIL",
+        "NONE",
+        "ONE",
+        "TX_ONLY",
+        "ACK_TX",
+        "VERIFY",
+        "BOUND",
+        "RED",
+        "SIGNAL",
+        "FEED",
+        "RETURN",
+        "U",
+        "V"
+      ]
+    }
+  ]
+}
