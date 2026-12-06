@@ -15,6 +15,9 @@ def main():
     for name in ("validate","list","history"): sub.add_parser(name)
     sub.add_parser("get").add_argument("id")
     sub.add_parser("export").add_argument("task")
+    diff = sub.add_parser("diff")
+    diff.add_argument("older",type=int)
+    diff.add_argument("newer",type=int)
     p = sub.add_parser("apply")
     p.add_argument("patch"); p.add_argument("--user",action="store_true")
     sub.add_parser("recalc").add_argument("--dry-run",action="store_true")
@@ -32,6 +35,10 @@ def main():
         return {"task":args.task,"base":digest(db),"skill":(ROOT/"SKILL.md").read_text(),"knowledge":db}
     if args.cmd=="history": return db["history"]
     if args.cmd=="restore": return restore(db,args.version)
+    if args.cmd=="diff":
+        old = validate(restore(db,args.older))
+        new = validate(restore(db,args.newer))
+        return [{"id":k,"before":old.get(k),"after":new.get(k)} for k in sorted(old.keys()|new.keys()) if old.get(k)!=new.get(k)]
     if args.cmd=="apply":
         new = apply(db,read(args.patch),"user" if args.user else "ai")
         save(args.db,db,new)

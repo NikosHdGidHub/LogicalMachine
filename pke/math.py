@@ -10,15 +10,22 @@ def bounds(x):
         return number(x["low"]), number(x["high"])
     return number(x), number(x)
 
+def serialize(value):
+    if isinstance(value, Fraction):
+        return float(value)
+    if isinstance(value, dict):
+        return {key:serialize(bound) for key,bound in value.items()}
+    return value
+
 def output(low, high):
     require(0 <= low <= high <= 1, "Inconsistent probability constraints")
-    return float(low) if low == high else {"low":float(low),"high":float(high)}
+    return low if low == high else {"low":low,"high":high}
 
 ARITY = {"copy":1,"not":1,"mix":2,"and_ind":2,"or_ind":2,"and_cond":2,
          "and_bounds":2,"or_disjoint":2,"or":3,"xor":3,"conditional":2,"difference":2}
 CHECKS = {"subset","partition","equal_check","not_check"}
 
-def evaluate(r, values):
+def exact_value(r, values):
     op = r["op"]
     require(op in ARITY and len(values)==ARITY[op], f"Unknown operation or wrong arity: {op}")
     if any(v is None for v in values):
@@ -47,6 +54,9 @@ def evaluate(r, values):
     require(max(0,a+c-1)<=joint<=min(a,c),"Impossible joint probability")
     result = a+c-(2 if op=="xor" else 1)*joint
     return output(result,result)
+
+def evaluate(r, values):
+    return serialize(exact_value(r,values))
 
 def check(r, values, target):
     op = r["op"]

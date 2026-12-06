@@ -21,6 +21,11 @@ def validate(db):
     if error:
         raise ValueError(f"{error.json_path}: {error.message}")
     nodes, sources, evidence, sessions = (index(db[k]) for k in ("nodes","sources","evidence","sessions"))
+    require(bool(db["settings"]["scale"]), "Empty probability scale")
+    for e in sessions.values():
+        from datetime import datetime
+        started, ended = (datetime.fromisoformat(e[k].replace("Z","+00:00")) for k in ("started","ended"))
+        require(started.tzinfo and ended.tzinfo and started<=ended,"Invalid session timestamps")
     index(db["relations"])
     index(db["contradictions"])
     for e in evidence.values():
@@ -41,7 +46,24 @@ def validate(db):
             require(not isinstance(value,dict) or value["low"]<=value["high"], f"Inverted bounds {k}")
         if n["type"] in ("source","axiom"):
             require(n["probability"] == n["ai_probability"] == 1 and n["probability_method"]=="axiom", f"Immutable axiom {k}")
+    from .math import ARITY, CHECKS
+    require(len(db["history"])==db["metadata"]["version"],"Missing history entries")
+    for pos, entry in enumerate(db["history"],1):
+        require(set(entry)==set("version actor session time base undo metadata state".split())
+                and entry["version"]==pos and entry["session"] in sessions
+                and entry["actor"] in ("ai","engine","user"), "Invalid history entry")
+    for report in db["recalculation_history"]:
+        require(report["session_id"] in sessions and set(report["changed"])<=nodes.keys(),"Invalid report")
+        for group in [*report["issues"],*report["cycles"]]:
+            require(set(group["nodes"])<=nodes.keys(),"Invalid reported group")
     for r in db["relations"]:
+        op = r["op"]
+        require(op in {*ARITY,*CHECKS,"note"}, f"Unknown operation {op}")
+        if op in ARITY: require(len(r["inputs"])==ARITY[op],f"Wrong arity {op}")
+        require((op=="mix")==("weight" in r),"Invalid mixture weight")
+        if op in ("and_ind","or_ind"):
+            require(r["kind"]=="independent" and r["evidence_ids"],"Independence requires explicit evidence")
+        require(r["space"] in db["event_spaces"] and r["model"] in db["models"],"Unknown relation context")
         involved = [*r["inputs"],r["target"]]
         require(set(involved)<=nodes.keys() and set(r["evidence_ids"])<=evidence.keys(), f"Invalid references {r['id']}")
         if r["op"]!="note":

@@ -23,7 +23,7 @@ function load(data) {
     $(f).replaceChildren(new Option("Все",""));
     for(const v of new Set(db.nodes.map(n=>n[f]))) $(f).add(new Option(v,v));
   }
-  $("title").textContent=db.metadata.title; $("counts").textContent=db.nodes.length+" узлов · "+db.relations.length+" связей · версия "+db.metadata.version;
+  $("title").textContent=db.metadata.title; $("counts").textContent=db.nodes.length+" узлов · "+db.relations.length+" связей · версия "+db.metadata.version+(db.history.at(-1)?.actor==="engine"?"":" · ожидает пересчёта");
   $("error").textContent=""; render();
   const box=svgBox(selected); if(box) $("map").scrollTo(Math.max(0,box.x-100),Math.max(0,box.y-160));
 }
@@ -79,7 +79,7 @@ function render() {
     svg("rect",{width:140,height:45,rx:5,fill:selected===n.id?"#e0efe0":"#fffefa",stroke:selected===n.id?"#183e35":"#c4cec4","stroke-width":selected===n.id?2:1},g);
     svg("rect",{x:1,y:5,width:4,height:35,fill:band?.color||"#757b8b"},g);
     svg("text",{x:10,y:18},g).textContent=n.id+" · "+prob(n.probability);
-    svg("text",{x:10,y:35,class:"caption"},g).textContent="G"+n.generation+" · "+n.status+(folded.has(n.id)?" ▸":"");
+    svg("text",{x:10,y:35,class:"caption"},g).textContent="G"+n.generation+" · "+n.status+(report.cycles.some(c=>c.nodes.includes(n.id))?" · цикл":"")+(db.contradictions.some(c=>c.nodes.includes(n.id))?" · спор":"")+(folded.has(n.id)?" ▸":"");
     svg("title",{},g).textContent=n.statement;
   }
   if(!visible.length)svg("text",{x:20,y:44},graph).textContent="Нет подходящих узлов";

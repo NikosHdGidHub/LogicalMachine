@@ -4,7 +4,7 @@ from .store import digest,seal
 from .math import ARITY,CHECKS
 
 def apply(db,patch,actor="ai"):
-    require(set(patch)<=set("base session nodes updates relations contradictions sources evidence".split()),"Unknown packet field")
+    require(set(patch)<=set("base session nodes updates relations contradictions sources evidence models event_spaces".split()),"Unknown packet field")
     require(patch["base"]==digest(db),"Stale session base")
     require(actor=="user" or not patch.get("sources"),"Only user can authorize sources")
     result = deepcopy(db)
@@ -14,7 +14,7 @@ def apply(db,patch,actor="ai"):
     for n in patch.get("nodes",[]):
         require(n["session_id"]==session["id"] and n["revision"]==1,"Invalid initial revision/session")
         require(actor=="user" or n["type"]!="source","Only user can add sources")
-    for key in ("sources","nodes","relations","contradictions","evidence"):
+    for key in ("models","event_spaces","sources","nodes","relations","contradictions","evidence"):
         result[key].extend(deepcopy(patch.get(key,[])))
     seen = set()
     for change in patch.get("updates",[]):

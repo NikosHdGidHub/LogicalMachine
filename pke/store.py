@@ -1,5 +1,4 @@
 """Append-only transactions and atomic compare-and-swap for POSIX."""
-from contextlib import contextmanager
 from copy import deepcopy
 from datetime import datetime, timezone
 import fcntl
@@ -78,6 +77,7 @@ def save(path,old,new):
     validate(new)
     with open(str(path)+".lock","a") as lock:
         fcntl.flock(lock,fcntl.LOCK_EX)
+        restore(old,0)
         require(digest(read(path))==digest(old),"Database changed; regenerate packet")
         atomic(str(path)+".bak",encode(old))
         atomic(path,encode(new))

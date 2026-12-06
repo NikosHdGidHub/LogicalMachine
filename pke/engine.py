@@ -1,7 +1,7 @@
 """Plan one global recalculation in memory; the caller owns the transaction."""
 from .data import validate, require
 from .graph import components
-from .math import ARITY, CHECKS, evaluate, check, number, output
+from .math import ARITY, CHECKS, exact_value, check, number, output, serialize
 
 def solve_ring(group, definitions, values):
     """Compose x = a*y+b around a single ring and solve x = A*x+B."""
@@ -16,7 +16,7 @@ def solve_ring(group, definitions, values):
             inner,outer = sorted(args,key=lambda v:v not in inside)
             w = number(r["weight"])
             if args[1]==inner: w = 1-w
-            if not isinstance(values[outer],(float,int)): break
+            if values[outer] is None or isinstance(values[outer],dict): break
             terms[k] = (inner,w,(1-w)*number(values[outer]))
         else:
             break
@@ -61,7 +61,8 @@ def recalculate(db):
             defs[t] = r
             for k in r["inputs"]: edges[k].append(t)
     values = {k:n["probability"] for k,n in nodes.items()}
-    grounds = {k:set(n["evidence_ids"]) for k,n in nodes.items()}
+    citations = {e["id"]:(e["source"],e["quote"]) for e in db["evidence"]}
+    grounds = {k:{citations[e] for e in n["evidence_ids"]} for k,n in nodes.items()}
     for group in components(edges):
         k = group[0]
         if len(group)>1 or k in edges[k]:
@@ -77,11 +78,11 @@ def recalculate(db):
             if r["op"] in ("and_ind","or_ind"):
                 require(r["kind"]=="independent" and r["evidence_ids"] and
                         grounds[inputs[0]].isdisjoint(grounds[inputs[1]]), f"Unsupported independence / repeated evidence: {k}")
-            values[k] = evaluate(r,[values[t] for t in inputs])
+            values[k] = exact_value(r,[values[t] for t in inputs])
             if values[k] is None: report(issues,"undefined",[k],"Недостаточно данных или условие имеет нулевую вероятность")
             grounds[k].update(*(grounds[t] for t in inputs))
         if k in defs:
-            for t in group: grounds[t].update(defs[t]["evidence_ids"])
+            for t in group: grounds[t].update(citations[e] for e in defs[t]["evidence_ids"])
     for r in db["relations"]:
         if r["op"] in CHECKS and not check(r,[values[t] for t in r["inputs"]],values[r["target"]]):
             report(issues,"unchecked",[r["target"]],"Неизвестны значения для проверки ограничения")
@@ -92,6 +93,7 @@ def recalculate(db):
     changed = []
     for k,r in defs.items():
         n = nodes[k]
+        values[k] = serialize(values[k])
         method = "unknown" if values[k] is None else "computed"
         if n["probability"]!=values[k] or n["probability_method"]!=method:
             n.update(probability=values[k],probability_method=method,revision=n["revision"]+1)
